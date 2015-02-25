@@ -16,7 +16,25 @@ REDSOCKS2在几乎兼容原REDSOCKS的全部功能（除dnstc）的同时，还�
 # 智能代理(autoproxy)功能介绍
 当智能代理功能关闭时，REDSOCKS2会将所有通过iptables等方式重定向到REDSOCKS监听端口的TCP连接通过指定的代理进行中转。  
 当智能代理功能打开时（REDSOCKS部分的autoproxy属性值不为0），在REDSOCKS2的监听端口接收到通过iptables等方式重定过来的TCP连接时，会首先尝试不通过代理而是直接将这些连接进行中转。当直接中转发生错误或连接超时，REDSOCKS2才会再次将这些遇到问题的连接通过指定代理中转。为了到提高连接超时目标的中转速度，REDSOCKS2内部有cache，会根据内部的一些规则和机制将到这些目标的连接直接通过指定代理进行中转而不尝试直接连接。简单来说就是：能直接连接的直接连接，直接连接走不通的就走代理。   
-利用智能代理可以有效提高正常网站的访问速度，无障碍地访问特殊网站，有效减少代理流量使用。 
+利用智能代理可以有效提高正常网站的访问速度，无障碍地访问特殊网站，有效减少代理流量使用。 由于正常流量都不通过代理，一定程度上提高了安全性，减少了流量爆漏在代理服务器的风险。
+
+# 编译与安装
+### 依赖软件
+* [OpenSSL](http://openssl.org/)或[PolarSSL](https://tls.mbed.org/)
+* [libevent2](http://libevent.org/)
+
+### 编译步骤
+1. 编译并安装OpenSSL或PolarSSL
+2. 编译并安装libevent2
+3. 用git或从GitHub上打包下载[REDSOCKS2源码](https://github.com/semigodking/redsocks/)    
+    >  git clone https://github.com/semigodking/redsocks/
+
+4. 编译
+    如果安装的是OpenSSL，使用下面的命令编译
+    >  make
+    
+    如果安装的是PolarSSL，使用下面的命令编译
+    >  make USE_CRYPTO_POLARSSL=true
 
 # 应用场景与配置
 ### 基本配置与使用
