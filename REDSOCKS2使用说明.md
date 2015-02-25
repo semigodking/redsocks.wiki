@@ -17,6 +17,7 @@ REDSOCKS2在几乎兼容原REDSOCKS的全部功能（除dnstc）的同时，还�
 当智能代理功能关闭时，REDSOCKS2会将所有通过iptables等方式重定向到REDSOCKS监听端口的TCP连接通过指定的代理进行中转。  
 当智能代理功能打开时（REDSOCKS部分的autoproxy属性值不为0），在REDSOCKS2的监听端口接收到通过iptables等方式重定过来的TCP连接时，会首先尝试不通过代理而是直接将这些连接进行中转。当直接中转发生错误或连接超时，REDSOCKS2才会再次将这些遇到问题的连接通过指定代理中转。为了到提高连接超时目标的中转速度，REDSOCKS2内部有cache，会根据内部的一些规则和机制将到这些目标的连接直接通过指定代理进行中转而不尝试直接连接。简单来说就是：能直接连接的直接连接，直接连接走不通的就走代理。   
 利用智能代理可以有效提高正常网站的访问速度，无障碍地访问特殊网站，有效减少代理流量使用。 由于正常流量都不通过代理，一定程度上提高了安全性，减少了流量爆漏在代理服务器的风险。
+**注意：使用智能代理功能之前应该确保你的DNS系统未被污染！**
 
 # 编译与安装
 ### 依赖软件
@@ -35,6 +36,10 @@ REDSOCKS2在几乎兼容原REDSOCKS的全部功能（除dnstc）的同时，还�
     
     如果安装的是PolarSSL，使用下面的命令编译
     >  make USE_CRYPTO_POLARSSL=true
+
+### 为OpenWRT编译
+具体编译步骤请参考OpenWRT的[交叉编译文档](http://wiki.openwrt.org/doc/devel/crosscompile)。
+下面仅给出我编译时使用的几条命令
 
 # 应用场景与配置
 ### 基本配置与使用
@@ -214,6 +219,24 @@ REDSOCKS2可以内置shadowsocks代理客户端，进行透明代理时不再需
      timeout = 8;   // 我的VPN速度不错，误判问题不大。
     }
 
+### https代理
+尚未实现
+
+### 利用tcpdns解决DNS污染
+REDSOCKS2内置了将UDP的DNS请求通过TCP连接转发的功能。如果你有比较好的支持TCP DNS请求的DNS服务器的话，那么这个功能会很有用。
+
+#### 应用示例
+**将UDP DNS请求通过TCP转发**
+
+	tcpdns {
+	 local_ip = 192.168.1.1; // Local server to act as DNS server
+	 local_port = 1053;      // UDP port to receive UDP DNS requests
+	 tcpdns1 = 8.8.4.4;      // DNS server that supports TCP DNS requests
+	 tcpdns2 = 8.8.8.8;      // DNS server that supports TCP DNS requests
+	 timeout = 4;            // Timeout value for TCP DNS requests
+	}
+
+如果你愿意的话，你还可以再用iptables将到8.8.8.8:53和8.8.4.4:53的TCP连接重定向到一个透明代理监听端口上，以实现和DNS2SOCKS相同的功能且不受限于socks代理类型，任何支持TCP连接的代理都可以。
 
 # iptables的配置
 该部分暂未完成。
