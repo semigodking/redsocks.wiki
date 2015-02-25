@@ -154,5 +154,66 @@ ipcache部分用于调整智能代理的屏蔽IP缓存机制细节，可选。
       port_check = 1;
      }
 
+### shadowsocks代理
+REDSOCKS2可以内置shadowsocks代理客户端，进行透明代理时不再需要其它shadowsocks软件配合。该功能与socks5等代理一样，可以和智能代理配合使用。目前仅支持IPv4的基于TCP的shadowsocks代理。使用方法参考前面智能代理部分的示例。
+当与OpenSSL一起编译时，支持如下加密方式：
+
+    table
+    rc4
+    rc4-md5
+    aes-128-cfb
+    aes-192-cfb
+    aes-256-cfb
+    bf-cfb
+    camellia-128-cfb
+    camellia-192-cfb
+    camellia-256-cfb
+    cast5-cfb
+    des-cfb
+    idea-cfb
+    rc2-cfb
+    seed-cfb
+
+当与PolarSSL一起编译时，支持如下加密方式：
+
+    table
+    ARC4-128
+    ARC4-128
+    AES-128-CFB128
+    AES-192-CFB128
+    AES-256-CFB128
+    BLOWFISH-CFB64
+    CAMELLIA-128-CFB128
+    CAMELLIA-192-CFB128
+    CAMELLIA-256-CFB128
+
+由于salsa20和chacha20两种加密方式需要在中转过程中进行内存复制，使用这些加密方法所提升的有限效率会被内存复制所消耗，所以对这两种加密方式的支持意义不大，暂时不考虑支持。
+
+### direct代理
+这其实不是一种代理，但是该功能是以与其它代理相同的方式提供的，其目的是将连接不经过任何代理直接中转出去或者通过指定接口（比如：VPN接口）中转出去。这个功能看似没有多大用，但有时候真的很有用。
+
+#### 应用示例
+**直接中转**  
+我的ISP不允许多台电脑共享上网，但经过REDSOCKS2中转后就可以共享了。目前仅在我使用的移动宽带上有效（且需要用iptables设置outgoing packets的TTL为64），其它ISP未经验证。
+
+    redsocks {
+     local_ip = 192.168.1.1;
+     local_port = 1088;
+     type = direct;
+     timeout = 20;
+    }
+
+**仅将到被屏蔽目标的连接通过VPN中转**
+
+    redsocks {
+     local_ip = 192.168.1.1;
+     local_port = 1088;
+     interface = tun0; // 我的VPN的接口
+     type = direct;
+     autoproxy = 1; // 启用智能代理。仅Blocked Traffic会通过VPN接口中转。
+     timeout = 8;   // 我的VPN速度不错，误判问题不大。
+    }
+
+
 # iptables的配置
 该部分暂未完成。
