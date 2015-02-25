@@ -37,7 +37,7 @@ REDSOCKS2的配置文件要求必须包含base部分。在后续章节中将不�
 * redirector  - iptables/pf/ipf/generic 重定向器，Linux下请使用iptables  
 
 ### 智能代理(autoproxy)
-智能代理的配置如下。
+#### 相关配置部分说明如下。
 
     redsocks {
      local_ip = 192.168.1.1;
@@ -57,10 +57,84 @@ REDSOCKS2的配置文件要求必须包含base部分。在后续章节中将不�
 * ip           - 代理服务器的IP或域名  
 * port         - 代理服务器的端口  
 * type         - socks4/socks5/http-connect/http-relay/direct/shadowsocks 代理服务器的类型  
-* timeout      - 超时值。在智能代理打开时，当尝试直接连接到目标IP的时候，如果连接超时，则认为此IP不可达，需要通过代理中转。在智能代理关闭时，此超时值仅适用于到代理服务器的连接建立，如超时则连接被关闭，不再做任何尝试。**此值不建议设置过小，设置过小将导致正常网站因偶尔的连接速度变慢而被加入屏蔽网络缓存，进而使后续到这些网站的访问需要通过代理**。  
+* timeout      - 超时值。在智能代理打开时，当尝试直接连接到目标IP的时候，如果连接超时，则认为此IP不可达，需要通过代理中转。在智能代理关闭时，此超时值仅适用于到代理服务器的连接建立，如超时则连接被关闭，不再做任何尝试。**此值不建议设置过小，设置过小将导致正常网站因偶尔的连接速度变慢而被加入屏蔽网络缓存，进而使后续到这些网站的访问需要通过代理**。 当然，如果你的代理又快又稳定，设置小一点也没有问题。 
 * autoproxy    - 0/1。当此值为0时，表示关闭智能代理。当此值不为0时，表示智能代理开启。  
-* login        - 当代理服务器需要认证时，指定代理服务器的用户名。 **当代理类型为shadowsocks时，此值被用于指定代理的加密方式。 **
+* login        - 当代理服务器需要认证时，指定代理服务器的用户名。**当代理类型为shadowsocks时，此值被用于指定代理的加密方式。**
 * password     - 当代理服务器需要认证时，指定代理服务器的密码。  
+
+下面的autoproxy部分用于调整智能代理的工作细节，可选。
+
+    autoproxy {
+     no_quick_check_seconds = 300;
+     quick_connect_timeout = 2;
+    }
+
+主要参数：  
+* no_quick_check_seconds  - 整数。智能代理在决定如何中转TCP连接时，如果发现目标IP是在此设置值时间内加入到屏蔽IP缓存中时，就不尝试直接连接目标IP，而是直接通过代理进行中转。
+* quick_connect_timeout   - 整数。智能代理在决定如何中转TCP连接时，如果发现目标IP在屏蔽IP缓存中时，会首先尝试不通过代理直接连接目标IP,如果在此设置值的时间内连接都没有建立，那么就认为目标IP仍然处理被屏蔽状态，随后便会将连接通过代理中转出去。此值为0时，表示当目标IP存在于缓存时，不尝试直接连接，而是直接转向代理。
+
+ipcache部分用于调整智能代理的屏蔽IP缓存机制细节，可选。
+
+    ipcache {
+     cache_size = 4;
+     cache_file = "/tmp/ipcache.txt";
+     stale_time = 7200;
+     autosave_interval = 3600;
+     port_check = 1;
+    }
+
+主要参数：  
+* cache_size  - 整数。控制IP缓存的大小，单位是1K。默认傎是4，即可以缓存4K个IP项。
+* cache_file  - 缓存文件路径。如果你希望智能代理的缓存内容可以保存下来并在下次运行时自动载入的话，你可以指定一个文件用于存储和读取缓存内容。内容是纯文本，每行一个IP:port。
+* stale_time  - 整数。从一个IP被加入缓存时或从上次被判定为被屏蔽IP时开始，如果时间达到此设置值，则将此IP从缓存中清除。减小此值有利于快速恢复个别IP因偶然被误判或短时间服务中断而被加入缓存的服务。增加此值有利于加入到被屏蔽IP的访问。
+* autosave_interval  - 整数。自动保存缓存内容到文件的周期，0 表示不自动保存。不应该设置太小，频繁写入文件会影响正常转发的效率与响应速度。
+* port_check  - 0/1。 当目标IP与缓存中项的IP相同端口不同时，是否认为是相同的目标。0表示不区分端口，1表示区分端口。
+
+#### 应用示例
+**我用TOR做代理，速度慢，不稳定**
+
+    redsocks {
+     local_ip = 192.168.1.1;
+     local_port = 1081;
+     ip = 192.168.1.1;
+     port = 9050;
+     type = socks5;
+     timeout = 12; // 尽量保证正常连接不被误判
+     autoproxy = 1;
+    }
+    autoproxy {
+     no_quick_check_seconds = 20;
+     quick_connect_timeout = 2;
+    }
+    ipcache {
+     cache_file = "/tmp/ipcache.txt";
+     stale_time = 900;
+     autosave_interval = 3600;
+     port_check = 1;
+    }
+
+**我用shadowsocks做代理，又快又稳定，IP偶尔因误判走代理也不是问题**
+
+     redsocks {
+      local_ip = 192.168.1.1;
+      local_port = 1081;
+      ip = 123.123.123.123; // shadowsocks代理的IP
+      port = 8388;
+      type = shadowsocks;
+      timeout = 6; // 误判关系不大，我代理速度快
+      autoproxy = 1;
+      login = "rc4-md5"; // 换换加密方法吧
+      password = "my.pwd123-";
+     }
+     autoproxy {
+      quick_connect_timeout = 0; // 别检查了，如果认为被屏蔽了就直接走代理吧
+     }
+     ipcache {
+      cache_file = "/tmp/ipcache.txt";
+      stale_time = 7200; // IP加进缓存两个小时内就别想出来了
+      autosave_interval = 3600;// 如果设置为0，不自动保存的话，就相当于一个黑名单功能。  
+      port_check = 1;
+     }
 
 # iptables的配置
 该部分暂未完成。
