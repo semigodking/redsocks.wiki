@@ -132,6 +132,14 @@ ipcache部分用于调整智能代理的屏蔽IP缓存机制细节，可选。
      timeout = 12; // 尽量保证正常连接不被误判
      autoproxy = 1;
     }
+    redsocks {
+     local_ip = 192.168.1.1;
+     local_port = 1082; 
+     ip = 192.168.1.1;
+     port = 9050;
+     type = socks5;
+     autoproxy = 0; //这个不开智能代理，用于将特殊流量直接导向代理。如果你的代理本来就支持透明代理，那就不用这样麻烦了，直接在iptables里把这种流量导向代理的端口就行了。
+    }
     autoproxy {
      no_quick_check_seconds = 20;
      quick_connect_timeout = 2;
