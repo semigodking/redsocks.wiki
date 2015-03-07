@@ -41,6 +41,13 @@ REDSOCKS2在几乎兼容原REDSOCKS的全部功能（除dnstc）的同时，还�
 具体编译步骤请参考OpenWRT的[交叉编译文档](http://wiki.openwrt.org/doc/devel/crosscompile)。
 下面仅给出我编译时使用的几条命令
 
+>export PATH=$PATH:/store/build/openwrt/staging_dir/toolchain-mipsel_24kec+dsp_gcc-4.8-linaro_uClibc-0.9.33.2/bin/ 
+>export STAGING_DIR=/store/build/openwrt/staging_dir/toolchain-mipsel_24kec+dsp_gcc-4.8-linaro_uClibc-0.9.33.2/ 
+>export CFLAGS="-I/store/build/openwrt/staging_dir/target-mipsel_24kec+dsp_uClibc-0.9.33.2/usr/include/ -L/store/build/openwrt/staging_dir/target-mipsel_24kec+dsp_uClibc-0.9.33.2/usr/lib/"
+>
+>make CC=mipsel-openwrt-linux-gcc LD=mipsel-openwrt-linux-ld
+
+
 # 应用场景与配置
 ### 基本配置与使用
 要运行REDSOCKS2请先为它准备一份配置文件。该配置文件的详细格式及内容请参考_redsocks.conf.example_.  
