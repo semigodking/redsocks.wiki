@@ -13,4 +13,5 @@
         这个功能对有些人有用。
 6. 内置GoAgent Client    
         内置GoAgent Client 可以在连接被墙时，将HTTP请求通过GoAgent进行代理。仅需要实现HTTP的支持，不需要支持HTTPS。这个功能可以通过配置使其仅对部分域名下的访问生效，如youtube.com等。此功能应该可有效提高视频网站的访问速度，还不用浪费VPS的流量。
-
+7. 增加socks5接口
+        
