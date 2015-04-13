@@ -19,7 +19,7 @@ REDSOCKS2在几乎兼容原REDSOCKS的全部功能（除dnstc）的同时，还�
 当智能代理功能关闭时，REDSOCKS2会将所有通过iptables等方式重定向到REDSOCKS监听端口的TCP连接通过指定的代理进行中转。  
 当智能代理功能打开时（REDSOCKS部分的autoproxy属性值不为0），在REDSOCKS2的监听端口接收到通过iptables等方式重定过来的TCP连接时，会首先尝试不通过代理而是直接将这些连接进行中转。当直接中转发生错误或连接超时，REDSOCKS2才会再次将这些遇到问题的连接通过指定代理中转。为了到提高连接超时目标的中转速度，REDSOCKS2内部有cache，会根据内部的一些规则和机制将到这些目标的连接直接通过指定代理进行中转而不尝试直接连接。简单来说就是：能直接连接的直接连接，直接连接走不通的就走代理。   
 利用智能代理可以有效提高正常网站的访问速度，无障碍地访问特殊网站，有效减少代理流量使用。 由于正常流量都不通过代理，一定程度上提高了安全性，减少了流量爆漏在代理服务器的风险。
-**注意：使用智能代理功能之前应该确保你的DNS系统未被污染！**
+**注意：使用智能代理功能之前应该确保你的DNS系统未被污染！** 可以利用REDSOCKS2解决DNS污染问题。
 
 # 编译与安装
 ### 依赖软件
@@ -177,7 +177,7 @@ ipcache部分用于调整智能代理的屏蔽IP缓存机制细节，可选。
      }
 
 ### shadowsocks代理
-REDSOCKS2可以内置shadowsocks代理客户端，进行透明代理时不再需要其它shadowsocks软件配合。该功能与socks5等代理一样，可以和智能代理配合使用。目前仅支持IPv4的基于TCP的shadowsocks代理。使用方法参考前面智能代理部分的示例。
+REDSOCKS2可以内置shadowsocks代理客户端，进行透明代理时不再需要其它shadowsocks软件配合。该功能与socks5等代理一样，可以和智能代理配合使用。目前仅支持IPv4的shadowsocks代理。使用方法参考前面智能代理部分的示例。
 当与OpenSSL一起编译时，支持如下加密方式：
 
     table
@@ -199,7 +199,6 @@ REDSOCKS2可以内置shadowsocks代理客户端，进行透明代理时不再需
 当与PolarSSL一起编译时，支持如下加密方式：
 
     table
-    ARC4-128
     ARC4-128
     AES-128-CFB128
     AES-192-CFB128
@@ -238,6 +237,25 @@ REDSOCKS2可以内置shadowsocks代理客户端，进行透明代理时不再需
 
 ### https代理
 尚未实现
+
+### 利用shadowsocks代理解决DNS污染
+REDSOCKS2内置了shadowsocks UDP的支持。如果你的shadowsocks服务器延时比较低的话，你完全可以利用REDSOCKS2解决DNS污染。此功能需要shadowsocks server打开UDP转发功能。
+
+#### 应用示例
+**将UDP DNS请求通过shadowsocks转发**
+
+    redudp {
+     local_ip = 127.0.0.1;
+     local_port = 1053;
+     ip = your.ss-server.com;
+     port = 443;
+     type = shadowsocks;
+     login = rc4-md5;
+     password = "ss server password";
+     dest_ip = 8.8.8.8;
+     dest_port = 53;
+     udp_timeout = 3;
+    }
 
 ### 利用tcpdns解决DNS污染
 REDSOCKS2内置了将UDP的DNS请求通过TCP连接转发的功能。如果你有比较好的支持TCP DNS请求的DNS服务器的话，那么这个功能会很有用。
