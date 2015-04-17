@@ -1,12 +1,13 @@
 # 什么是REDSOCKS2
 REDSOCKS2是基于原版REDSOCKS做大量改进而成的智能透明代理软件。为区别于原版REDSOCKS，特改名为REDSOCKS2。
-REDSOCKS2在几乎兼容原REDSOCKS的全部功能（除dnstc）的同时，还向您提供以下功能：
+REDSOCKS2修复了原REDSOCKS中的若干严重错误，在几乎兼容原REDSOCKS的全部功能（除dnstc）的同时，还向您提供以下功能：
 
 * 智能代理(autoproxy)功能，无需黑白名单即可自动将且仅将到无法直接正常连接的网站或目标的连接通过代理转发。
 * TCPDNS功能，将基于UDP的DNS请求通过TCP连接透明转发，达到防止DNS污染的目的。
-* 内置[shadowsocks](http://shadowsocks.org/)代理支持
-* direct代理，不通过代理中转的透明转发功能
-* 将TCP连接透明转发到指定的网络接口
+* 内置[shadowsocks](http://shadowsocks.org/)代理支持。
+* 改进的REDUDP功能，允许你通过shadowsocks UDP转发解决DNS污染问题。
+* direct代理，不通过代理中转的透明转发功能。
+* 将TCP连接透明转发到指定的网络接口。
 
 # 关于捐助开发
 持开发并维护这个软件需要我投入大量业余时间和精力。如果你觉得我所做的这些工作对你有帮助的话，请考虑捐助开发，给我动力。
