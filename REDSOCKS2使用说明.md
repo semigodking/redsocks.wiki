@@ -24,7 +24,7 @@ REDSOCKS2修复了原REDSOCKS中的若干严重错误，在几乎兼容原REDSOC
 
 # 应用场景与配置
 ### 基本配置与使用
-要运行REDSOCKS2请先为它准备一份配置文件。该配置文件的详细格式及内容请参考_redsocks.conf.example_.  
+要运行REDSOCKS2请先为它准备一份配置文件。该配置文件的详细格式及内容请参考[_redsocks.conf.example_](https://github.com/semigodking/redsocks/blob/master/redsocks.conf.example).  
 REDSOCKS2的配置文件要求必须包含base部分。在后续章节中将不再重复出现该部分，请在配置时注意将该部分内容写入配置文件。
 
     base {
@@ -37,7 +37,7 @@ REDSOCKS2的配置文件要求必须包含base部分。在后续章节中将不�
 主要参数：
 * log_debug   - on/off 打开或关闭调试信息  
 * log_info    - on/off 打开或关闭基本信息  
-* daemon      - on/off 是否使用daemon模式运行  
+* daemon      - on/off 是否使用daemon模式运行
 * redirector  - iptables/pf/ipf/generic 重定向器，Linux下请使用iptables  
 
 ### 智能代理(autoproxy)
@@ -149,7 +149,7 @@ ipcache部分用于调整智能代理的屏蔽IP缓存机制细节，可选。
      }
 
 ### shadowsocks代理
-REDSOCKS2可以内置shadowsocks代理客户端，进行透明代理时不再需要其它shadowsocks软件配合。该功能与socks5等代理一样，可以和智能代理配合使用。目前仅支持IPv4的shadowsocks代理。使用方法参考前面智能代理部分的示例。
+REDSOCKS2内置shadowsocks代理客户端，进行透明代理时不再需要其它shadowsocks软件配合。该功能与socks5等代理一样，可以和智能代理配合使用。目前仅支持IPv4的shadowsocks代理。使用方法参考前面智能代理部分的示例。
 当与OpenSSL一起编译时，支持如下加密方式：
 
     table
