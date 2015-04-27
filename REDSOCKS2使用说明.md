@@ -22,35 +22,6 @@ REDSOCKS2修复了原REDSOCKS中的若干严重错误，在几乎兼容原REDSOC
 利用智能代理可以有效提高正常网站的访问速度，无障碍地访问特殊网站，有效减少代理流量使用。 由于正常流量都不通过代理，一定程度上提高了安全性，减少了流量爆漏在代理服务器的风险。
 **注意：使用智能代理功能之前应该确保你的DNS系统未被污染！** 可以利用REDSOCKS2解决DNS污染问题。
 
-# 编译与安装
-### 依赖软件
-* [OpenSSL](http://openssl.org/)或[PolarSSL](https://tls.mbed.org/)
-* [libevent2](http://libevent.org/)
-
-### 编译步骤
-1. 编译并安装OpenSSL或PolarSSL
-2. 编译并安装libevent2
-3. 用git或从GitHub上打包下载[REDSOCKS2源码](https://github.com/semigodking/redsocks/)    
-    >  git clone https://github.com/semigodking/redsocks/
-
-4. 编译
-    如果安装的是OpenSSL，使用下面的命令编译
-    >  make
-    
-    如果安装的是PolarSSL，使用下面的命令编译
-    >  make USE_CRYPTO_POLARSSL=true
-
-### 为OpenWRT编译
-具体编译步骤请参考OpenWRT的[交叉编译文档](http://wiki.openwrt.org/doc/devel/crosscompile)。
-下面仅给出我编译时使用的几条命令
-
->export PATH=$PATH:/store/build/openwrt/staging_dir/toolchain-mipsel_24kec+dsp_gcc-4.8-linaro_uClibc-0.9.33.2/bin/ 
->export STAGING_DIR=/store/build/openwrt/staging_dir/toolchain-mipsel_24kec+dsp_gcc-4.8-linaro_uClibc-0.9.33.2/ 
->export CFLAGS="-I/store/build/openwrt/staging_dir/target-mipsel_24kec+dsp_uClibc-0.9.33.2/usr/include/ -L/store/build/openwrt/staging_dir/target-mipsel_24kec+dsp_uClibc-0.9.33.2/usr/lib/"
->
->make CC=mipsel-openwrt-linux-gcc LD=mipsel-openwrt-linux-ld
-
-
 # 应用场景与配置
 ### 基本配置与使用
 要运行REDSOCKS2请先为它准备一份配置文件。该配置文件的详细格式及内容请参考_redsocks.conf.example_.  
