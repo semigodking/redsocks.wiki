@@ -245,6 +245,27 @@ REDSOCKS2内置了将UDP的DNS请求通过TCP连接转发的功能。如果你�
 
 如果你愿意的话，你还可以再用iptables将到8.8.8.8:53和8.8.4.4:53的TCP连接重定向到一个透明代理监听端口上，以实现和DNS2SOCKS相同的功能且不受限于socks代理类型，任何支持TCP连接的代理都可以。
 
+### UDP透明代理
+REDSOCKS2也支持基于TPROXY的UDP透明代理。此功能除可用于解决DNS污染外，还可用于多种用途，比如VPN。此功能需要TPROXY内核模块和iptables TPROXY用户模块的配合。所以使用前请确保你的系统已经正确安装TPROXY相关模块。如果你使用openwrt的话，你需要安装以下两个软件包：
+
+    kmod-ipt-tproxy
+    iptables-mod-tproxy
+
+#### 应用示例
+**将到任意UDP端口的UDP包进行透明代理（取决于你通过iptables将哪些UDP包转发到此UDP监听端口）**
+
+    redudp {
+     local_ip = 192.168.1.1; // Local server to receive redirected UDP packets
+     local_port = 3000;      // Any free UDP port to receive redirected UDP packets
+     ip = your.ss-server.com; // 支持UDP转发的shadowsocks代理服务器
+     port = 443;
+     type = shadowsocks;
+     login = rc4-md5;
+     password = "ss server password";
+     udp_timeout = 4;
+     // 要使用TPROXY，一定不要指定dest_ip和dest_port
+    }
+
 # iptables的配置
 iptables的配置相对比较复杂，也是最容易出问题的地方。大多数配置透明代理失败都是因为在这里出了错。
 请仔细阅读原redsocks中[关于iptables的说明](https://github.com/darkk/redsocks)。
