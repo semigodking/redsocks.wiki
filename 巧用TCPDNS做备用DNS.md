@@ -21,3 +21,15 @@
     ```
 3. 将上面配置的local_ip:local_port做为备用DNS加入到你的系统配置中，比如dnsmasq的配置文件里．
 4. 重启DNS服务．
+
+实际效果还不错，在TCPDNS的配合下，总体dns查询失败率已经从之前的8%左右降至0.02%
+```
+Thu Mar 17 09:50:51 2016 daemon.info dnsmasq[32335]: time 1458179451
+Thu Mar 17 09:50:51 2016 daemon.info dnsmasq[32335]: cache size 150, 5574/34694 cache insertions re-used unexpired cache entries.
+Thu Mar 17 09:50:51 2016 daemon.info dnsmasq[32335]: queries forwarded 17548, queries answered locally 7477
+Thu Mar 17 09:50:51 2016 daemon.info dnsmasq[32335]: server 127.0.0.1#3053: queries sent 14296, retried or failed 0
+Thu Mar 17 09:50:51 2016 daemon.info dnsmasq[32335]: server 127.0.0.1#2053: queries sent 14296, retried or failed 0
+Thu Mar 17 09:50:51 2016 daemon.info dnsmasq[32335]: server 127.0.0.1#1053: queries sent 14296, retried or failed 3
+Thu Mar 17 09:50:51 2016 daemon.info dnsmasq[32335]: server 8.8.8.8#53: queries sent 3252, retried or failed 0
+Thu Mar 17 09:50:51 2016 daemon.info dnsmasq[32335]: server 8.8.4.4#53: queries sent 0, retried or failed 0
+```
