@@ -2,13 +2,15 @@ redocks2是原来redoscks的升级版，支持了更多的代理方法，也修�
 首先，redsocks2可以使用git下载redsocks2最先的源代码。
 然后，我们需要对源代码做以下几个修改：android NDK编译需要这样几个文件，分别是search.h,tsearch.c,twalk.c,twalk.c,tdelte.c,tdenstroy.c，网上可以搜到这几个文件，搜到之后下载下来放到redsocks2的元代目录下即可，和原来的源代码平级；
 其次，android NDK编译需要以下类库，libevent和openssl类库。在源代码目录下创建一个android文件夹，再在android文件夹创建一个jni文件夹，还有个version.c文件。version.c文件的内容就是版本信息，您可以自己改为最新的，如下：
-//============start===================
-/* this file is auto-generated during build */
-#include "../version.h"
-const char* redsocks_version = 
-"redsocks.git/release-0.65-50-g09ffb10 OpenSSL-unclean"
-;
-//================end=============
+
+    //============start===================
+    /* this file is auto-generated during build */
+    #include "../version.h"
+    const char* redsocks_version = 
+    "redsocks.git/release-0.65-50-g09ffb10 OpenSSL-unclean"
+    ;
+    //================end=============
+
 接下来，你需要从github上搜索shadows-android项目，把andorid部分里的jni文件下的openssl和libevent2复制过来，放在redosocks/android/jni目录下。
 同时在redosocks/android/jni目录下创建两个文件，分别是Android.mk和Application.mk，这是android NDK编译所必须的两个文件。
 Android.mk的内容如下:
