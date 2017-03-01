@@ -11,8 +11,8 @@
         这个功能实现不复杂，基本上，可以在shadowsocks tcp的基础上实现。这个功能不是必要的，只是锦上添花。但shadowsocks-libev确实是有点大，编译依赖太多。
 5. 内置HTTPS代理支持  
         这个功能对有些人有用。
-6. 内置GoAgent Client    
-        内置GoAgent Client 可以在连接被墙时，将HTTP请求通过GoAgent进行代理。仅需要实现HTTP的支持，不需要支持HTTPS。这个功能可以通过配置使其仅对部分域名下的访问生效，如youtube.com等。此功能应该可有效提高视频网站的访问速度，还不用浪费VPS的流量。
+6. ~~内置GoAgent Client　(没有必要了，这个世界已经不同了)    
+        内置GoAgent Client 可以在连接被墙时，将HTTP请求通过GoAgent进行代理。仅需要实现HTTP的支持，不需要支持HTTPS。这个功能可以通过配置使其仅对部分域名下的访问生效，如youtube.com等。此功能应该可有效提高视频网站的访问速度，还不用浪费VPS的流量。~~
 7. 增加socks5接口
 8. ~~支持 NAT Traversal (已实现)    
         要实现这个功能，需要修改现有实现，允许redudp支持同一个客户端发送数据到不同目的地址，接收不同远端地址发送到同一客户端的数据，而且要track整个会话。~~　
