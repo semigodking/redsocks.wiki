@@ -1,7 +1,7 @@
 
 说明
 ----
-要实现不指定目标IP及端口的UDP透明代理，要求系统安装TPROXY内核模块。配合shadowsocks代理支持Full-cone NAT，但效果及效率不明确。
+要实现不指定目标IP及端口的UDP透明代理，要求系统安装TPROXY内核模块。配合socks5或shadowsocks代理支持Full-cone NAT，但效果及效率不明确。
 
 REDSOCKS配置文件
 ----------------
