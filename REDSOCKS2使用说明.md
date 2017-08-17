@@ -10,12 +10,7 @@ REDSOCKS2修复了原REDSOCKS中的若干严重错误，在几乎兼容原REDSOC
 * 将TCP连接透明转发到指定的网络接口。
 
 # 关于捐助开发
-持开发并维护这个软件需要我投入大量业余时间和精力。如果你觉得我所做的这些工作对你有帮助的话，请考虑捐助开发，给我动力。
-接受捐助方式：  
-* 支付宝： semigodking@gmail.com
-* Paypal： semigodking@gmail.com
-
-如果你也做技术的话，更欢迎你直接贡献代码。  
+欢迎你直接贡献代码。 
 
 # 智能代理(autoproxy)功能介绍
 当智能代理功能关闭时，REDSOCKS2会将所有通过iptables等方式重定向到REDSOCKS监听端口的TCP连接通过指定的代理进行中转。  
