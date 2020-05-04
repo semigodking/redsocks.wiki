@@ -40,10 +40,8 @@ REDSOCKS2的配置文件要求必须包含base部分。在后续章节中将不�
 #### 相关配置部分说明如下。
 
     redsocks {
-     local_ip = 192.168.1.1;
-     local_port = 1081;
-     ip = 192.168.1.1;
-     port = 9050;
+     bind = 192.168.1.1:1081;
+     relay = 192.168.1.1:9050;
      type = socks5;
      timeout = 12;
      autoproxy = 1;
@@ -52,10 +50,8 @@ REDSOCKS2的配置文件要求必须包含base部分。在后续章节中将不�
     }
 
 主要参数：  
-* local_ip     - 用于接受重定向连接的本地IP，应该与你要转发的网段的IP在同一网段(或包含)  
-* local_port   - 用于接受重定向连接的本地端口  
-* ip           - 代理服务器的IP或域名  
-* port         - 代理服务器的端口  
+* bind         - 用于接受重定向连接的本地IP、端口，应该与你要转发的网段的IP在同一网段(或包含)  
+* relay        - 代理服务器的IP/域名、端口  
 * type         - socks4/socks5/http-connect/http-relay/direct/shadowsocks 代理服务器的类型  
 * timeout      - 超时值。在智能代理打开时，当尝试直接连接到目标IP的时候，如果连接超时，则认为此IP不可达，需要通过代理中转。在智能代理关闭时，此超时值仅适用于到代理服务器的连接建立，如超时则连接被关闭，不再做任何尝试。**此值不建议设置过小，设置过小将导致正常网站因偶尔的连接速度变慢而被加入屏蔽网络缓存，进而使后续到这些网站的访问需要通过代理**。 当然，如果你的代理又快又稳定，设置小一点也没有问题。 
 * autoproxy    - 0/1。当此值为0时，表示关闭智能代理。当此值不为0时，表示智能代理开启。  
@@ -94,19 +90,15 @@ ipcache部分用于调整智能代理的屏蔽IP缓存机制细节，可选。
 **我用TOR做代理，速度慢，不稳定**
 
     redsocks {
-     local_ip = 192.168.1.1;
-     local_port = 1081;
-     ip = 192.168.1.1;
-     port = 9050;
+     bind = 192.168.1.1:1081;
+     relay = 192.168.1.1:9050;
      type = socks5;
      timeout = 12; // 尽量保证正常连接不被误判
      autoproxy = 1;
     }
     redsocks {
-     local_ip = 192.168.1.1;
-     local_port = 1082; 
-     ip = 192.168.1.1;
-     port = 9050;
+     bind = 192.168.1.1:1082;
+     relay = 192.168.1.1:9050;
      type = socks5;
      autoproxy = 0; //这个不开智能代理，用于将特殊流量直接导向代理。如果你的代理本来就支持透明代理，那就不用这样麻烦了，直接在iptables里把这种流量导向代理的端口就行了。
     }
@@ -124,10 +116,8 @@ ipcache部分用于调整智能代理的屏蔽IP缓存机制细节，可选。
 **我用shadowsocks做代理，又快又稳定，IP偶尔因误判走代理也不是问题**
 
      redsocks {
-      local_ip = 192.168.1.1;
-      local_port = 1081;
-      ip = 123.123.123.123; // shadowsocks代理的IP
-      port = 8388;
+      bind = 192.168.1.1:1081;
+      relay = 123.123.123.123:8388; // shadowsocks代理的IP
       type = shadowsocks;
       timeout = 6; // 误判关系不大，我代理速度快
       autoproxy = 1;
@@ -186,8 +176,7 @@ REDSOCKS2内置shadowsocks代理客户端，进行透明代理时不再需要其
 我的ISP不允许多台电脑共享上网，但经过REDSOCKS2中转后就可以共享了。目前仅在我使用的移动宽带上有效（且需要用iptables设置outgoing packets的TTL为64），其它ISP未经验证。
 
     redsocks {
-     local_ip = 192.168.1.1;
-     local_port = 1088;
+     bind = 192.168.1.1:1088;
      type = direct;
      timeout = 20;
     }
@@ -195,8 +184,7 @@ REDSOCKS2内置shadowsocks代理客户端，进行透明代理时不再需要其
 **仅将到被屏蔽目标的连接通过VPN中转**
 
     redsocks {
-     local_ip = 192.168.1.1;
-     local_port = 1088;
+     bind = 192.168.1.1:1088;
      interface = tun0; // 我的VPN的接口
      type = direct;
      autoproxy = 1; // 启用智能代理。仅Blocked Traffic会通过VPN接口中转。
@@ -213,15 +201,12 @@ REDSOCKS2内置了shadowsocks UDP的支持。如果你的shadowsocks服务器延
 **将UDP DNS请求通过shadowsocks转发**
 
     redudp {
-     local_ip = 127.0.0.1;
-     local_port = 1053;
-     ip = your.ss-server.com;
-     port = 443;
+     bind = 127.0.0.1:1053;
+     relay = your.ss-server.com:443;
      type = shadowsocks;
      login = rc4-md5;
      password = "ss server password";
-     dest_ip = 8.8.8.8;
-     dest_port = 53;
+     dest = 8.8.8.8:53;
      udp_timeout = 3;
     }
 
@@ -232,8 +217,7 @@ REDSOCKS2内置了将UDP的DNS请求通过TCP连接转发的功能。如果你�
 **将UDP DNS请求通过TCP转发**
 
 	tcpdns {
-	 local_ip = 192.168.1.1; // Local server to act as DNS server
-	 local_port = 1053;      // UDP port to receive UDP DNS requests
+	 bind = 192.168.1.1:1053; // Local server to act as DNS server
 	 tcpdns1 = 8.8.4.4;      // DNS server that supports TCP DNS requests
 	 tcpdns2 = 8.8.8.8;      // DNS server that supports TCP DNS requests
 	 timeout = 4;            // Timeout value for TCP DNS requests
@@ -251,10 +235,8 @@ REDSOCKS2也支持基于TPROXY的UDP透明代理。此功能除可用于解决DN
 **将到任意UDP端口的UDP包进行透明代理（取决于你通过iptables将哪些UDP包转发到此UDP监听端口）**
 
     redudp {
-     local_ip = 192.168.1.1; // Local server to receive redirected UDP packets
-     local_port = 3000;      // Any free UDP port to receive redirected UDP packets
-     ip = your.ss-server.com; // 支持UDP转发的shadowsocks代理服务器
-     port = 443;
+     bind = 192.168.1.1:3000; // Local server to receive redirected UDP packets
+     relay = your.ss-server.com:443; // 支持UDP转发的shadowsocks代理服务器
      type = shadowsocks;
      login = rc4-md5;
      password = "ss server password";
@@ -265,4 +247,4 @@ REDSOCKS2也支持基于TPROXY的UDP透明代理。此功能除可用于解决DN
 # iptables的配置
 iptables的配置相对比较复杂，也是最容易出问题的地方。大多数配置透明代理失败都是因为在这里出了错。
 请仔细阅读原redsocks中[关于iptables的说明](https://github.com/darkk/redsocks)。
- **特别注意，在给路由器配置透明代理时，'local_ip'一定不要设置成127.0.0.1，也不推荐设置成0.0.0.0。** 最好是像192.168.1.1这样的。
+ **特别注意，在给路由器配置透明代理时，'bind'的ip地址一定不要设置成127.0.0.1，也不推荐设置成0.0.0.0。** 最好是像192.168.1.1这样的。
