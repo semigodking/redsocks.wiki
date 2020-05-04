@@ -12,8 +12,7 @@
     REDSOCKS2相关配置内容
     ```
     tcpdns {
-     local_ip = 127.0.0.1; // Local server to act as DNS server
-     local_port = 3053;      // UDP port to receive UDP DNS requests
+     bind = 127.0.0.1:3053; // Local server to act as DNS server
      tcpdns1 = 168.95.192.1;      // DNS server that supports TCP DNS requests
      tcpdns2 = 202.175.3.8;      // DNS server that supports TCP DNS requests
      timeout = 6;            // Timeout value for TCP DNS requests
