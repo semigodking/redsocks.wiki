@@ -13,10 +13,8 @@ REDSOCKS配置文件
     }
 
     redudp {
-     local_ip = 192.168.1.1;
-     local_port = 20000;
-     ip = example.com;
-     port = 1500;
+     bind = 192.168.1.1:20000;
+     relay = example.com:1500;
      type = shadowsocks;
      login = rc4-md5;
      password = "your_passwd";
