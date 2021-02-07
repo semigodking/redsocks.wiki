@@ -61,14 +61,16 @@ mv android-ndk-r20 /usr/local/android
     cd redsocks
     #for arm
     CC=arm-linux-androideabi-gcc CFLAGS=-I/root/android-arm/include LDFLAGS=-L/root/android-arm/lib make ENABLE_STATIC=true DISABLE_SHADOWSOCKS=true
-    arm-linux-androideabi-gcc -I/root/android-arm/include -fPIC -O3 -DDISABLE_SHADOWSOCKS -D_BSD_SOURCE -D_DEFAULT_SOURCE -Wall -std=c99 -D_XOPEN_SOURCE=600 -DUSE_CRYPTO_OPENSSL -o redsocks2 parser.o main.o redsocks.o log.o socks5.o base.o base64.o md5.o utils.o redudp.o socks5-udp.o gen/version.o -L/root/android-arm/lib -Wl,-Bstatic -levent -lssl -lcrypto -Wl,-Bdynamic -ldl -lz
+    arm-linux-androideabi-gcc -I/root/android-arm/include -fPIC -O3 -DDISABLE_SHADOWSOCKS -D_BSD_SOURCE -D_DEFAULT_SOURCE -Wall -std=c99 -D_XOPEN_SOURCE=600 -DUSE_CRYPTO_OPENSSL -o redsocks2 parser.o main.o redsocks.o log.o socks5.o base.o base64.o md5.o utils.o redudp.o socks5-udp.o autoproxy.o direct.o http-relay.o http-connect.o ipcache.o tcpdns.o socks4.o http-auth.o gen/version.o -L/root/android-arm/lib -Wl,-Bstatic -levent -lssl -lcrypto -Wl,-Bdynamic -ldl -lz
     cp redsocks2 ../redsocks2_arm
     make clean
     #for arm64
     CC=aarch64-linux-android-gcc CFLAGS=-I/root/android-arm64/include LDFLAGS=-L/root/android-arm64/lib make ENABLE_STATIC=true DISABLE_SHADOWSOCKS=true
-    aarch64-linux-android-gcc -I/root/android-arm64/include -fPIC -O3 -DDISABLE_SHADOWSOCKS -D_BSD_SOURCE -D_DEFAULT_SOURCE -Wall -std=c99 -D_XOPEN_SOURCE=600 -DUSE_CRYPTO_OPENSSL -o redsocks2 parser.o main.o redsocks.o log.o socks5.o base.o base64.o md5.o utils.o redudp.o socks5-udp.o gen/version.o -L/root/android-arm64/lib -Wl,-Bstatic -levent -lssl -lcrypto -Wl,-Bdynamic -ldl -lz
+    aarch64-linux-android-gcc -I/root/android-arm64/include -fPIC -O3 -DDISABLE_SHADOWSOCKS -D_BSD_SOURCE -D_DEFAULT_SOURCE -Wall -std=c99 -D_XOPEN_SOURCE=600 -DUSE_CRYPTO_OPENSSL -o redsocks2 parser.o main.o redsocks.o log.o socks5.o base.o base64.o md5.o utils.o redudp.o socks5-udp.o autoproxy.o direct.o http-relay.o http-connect.o ipcache.o tcpdns.o socks4.o http-auth.o gen/version.o -L/root/android-arm64/lib -Wl,-Bstatic -levent -lssl -lcrypto -Wl,-Bdynamic -ldl -lz
     cp redsocks2 ../redsocks2_arm64
     cd ..
     rm -rf redsocks
     aarch64-linux-android-strip redsocks2_arm*
 ```
+
+In case there's error reporting something like "undefined reference to \`autoproxy_subsys'", try to add the missing `.o` files into gcc command line above.
